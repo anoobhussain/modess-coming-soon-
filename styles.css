@@ -1,22 +1,89 @@
-* { box-sizing: border-box; }
-body { margin: 0; background: #073a35; color: #f5e6bd; }
-.brand { display: flex; justify-content: center; align-items: center; padding: 10px; }
-.brand img { display: block; width: 180px; height: auto; }
-.coming-soon, .hero, .hero-photos { width: 100%; margin: 0; padding: 0; }
-.hero-photos img { display: block; width: 100%; height: auto; }
-/* Use the same deep emerald background as the original logo. */
-.hero-photos picture { display: block; width: 100%; }
-@media (max-width: 767px) {
-  body {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    background: #073a35;
-  }
-  .brand { background: #073a35; padding: 10px; }
-  .brand img { width: 140px; }
-  .coming-soon { flex: 1; }
-  .hero-photos img { width: 100%; height: auto; }
+:root {
+  color-scheme: dark;
+  --gold: #f5cc83;
+  --warm-white: #ffefd3;
+  --deep: #071811;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--deep); }
+body { margin: 0; color: var(--warm-white); }
+a { color: inherit; text-decoration: none; }
+.launch {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(180px,1fr) auto auto;
+  min-height: 100vh; min-height: max(100svh,720px);
+  padding: clamp(16px,2.2vw,35px) clamp(22px,4.5vw,76px) clamp(16px,2vw,30px);
+}
+.artwork, .artwork img {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -2; object-fit: cover; object-position: center; pointer-events: none;
+}
+.launch::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg,rgba(0,16,10,.65) 0%,rgba(0,16,10,.28) 22%,transparent 39%,transparent 46%,rgba(0,13,8,.62) 69%,rgba(0,15,10,.94) 100%);
+}
+.brand { text-align: center; color: var(--gold); text-shadow: 0 2px 15px #0009; }
+.emblem {
+  width: clamp(74px,7vw,110px); aspect-ratio: 240/155;
+  margin: 0 auto 3px; position: relative; overflow: hidden; mix-blend-mode: screen;
+}
+.emblem img {
+  position: absolute; width: 200%; max-width: none; top: -57%; left: -50%;
+  filter: grayscale(1) contrast(3) brightness(1.1) sepia(1) saturate(2);
+}
+.wordmark {
+  font: 400 clamp(2.65rem,5.1vw,5rem)/.95 Georgia,"Times New Roman",serif;
+  letter-spacing: .17em; padding-left: .17em;
+}
+.signature { font: 400 clamp(.72rem,1.35vw,1.1rem)/1.6 Georgia,serif; letter-spacing: .32em; margin-top: 6px; }
+.tagline { margin: 7px 0 0; font: italic clamp(1rem,1.7vw,1.35rem)/1.35 Georgia,serif; }
+.announcement { text-align: center; align-self: end; max-width: 920px; width: 100%; margin: 0 auto; text-shadow: 0 2px 10px #000c; }
+.announcement h1 { font: 400 clamp(2.7rem,5.4vw,6rem)/1 Georgia,serif; text-transform: uppercase; color: var(--gold); letter-spacing: .05em; margin: 0 0 10px; }
+.announcement h2 { font: 400 clamp(1.1rem,2.1vw,1.8rem)/1.25 Georgia,serif; color: var(--gold); margin: 0 0 7px; }
+.announcement p { font-size: clamp(.81rem,1.2vw,1.02rem); line-height: 1.4; margin: 0; }
+.announcement .launch-message { margin-top: 5px; }
+.actions { margin: 16px auto 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+.button { min-width: 142px; min-height: 44px; padding: 11px 19px; font-size: .9rem; font-weight: 600; border-radius: 3px; border: 1px solid var(--gold); text-shadow: none; transition: background .2s,color .2s; }
+.primary { color: #0b2117; background: var(--gold); }
+.secondary { background: rgba(0,18,11,.52); color: var(--gold); }
+.button:hover { background: #fff0d2; color: #0b2117; }
+.contact { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-top: 19px; }
+.contact-content { min-width: 0; }
+.contact-line { display: flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%; margin: 4px 0; font-size: clamp(.95rem,1.25vw,1.15rem); font-weight: 500; line-height: 1.45; text-shadow: 0 1px 8px #000; }
+.contact-line svg, .socials svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.socials { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 0 -7px; }
+.socials a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: background .2s; }
+.socials svg { width: 24px; height: 24px; }
+.socials a:hover { background: #f5cc8325; }
+.enquiries { font-size: clamp(.68rem,.9vw,.82rem); line-height: 1.4; margin: 2px 0 0; color: #e8d6b6; }
+.round-logo { display: block; width: clamp(106px,11vw,173px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 5px 12px #0008); }
+a:focus-visible { outline: 2px solid #fff1d8; outline-offset: 4px; }
+@media(max-width:767px) {
+  .launch { min-height: max(100svh,780px); padding: 20px 18px 19px; grid-template-rows: auto minmax(210px,1fr) auto auto; }
+  .artwork img { object-position: center 44%; }
+  .launch::before { background: linear-gradient(180deg,rgba(0,14,8,.5) 0%,rgba(0,14,8,.26) 18%,transparent 30%,transparent 43%,rgba(0,14,8,.62) 64%,rgba(0,14,8,.94) 100%); }
+  .wordmark { font-size: clamp(2.65rem,10.2vw,4.4rem); }
+  .signature { font-size: .78rem; letter-spacing: .28em; }
+  .tagline { font-size: 1.05rem; }
+  .announcement h1 { font-size: clamp(2.35rem,9vw,4rem); letter-spacing: .025em; margin-bottom: 7px; }
+  .announcement h2 { font-size: clamp(1.06rem,4.5vw,1.5rem); margin-bottom: 5px; }
+  .announcement p { font-size: .84rem; }
+  .actions { margin-top: 12px; gap: 8px; }
+  .button { min-width: 132px; padding: 10px 13px; }
+  .contact { gap: 8px; margin-top: 18px; }
+  .round-logo { width: clamp(86px,24vw,132px); align-self: center; }
+  .contact-line { margin: 3px 0; gap: 6px; font-size: .89rem; white-space: nowrap; }
+  .contact-line svg { width: 17px; height: 17px; }
+  .socials { gap: 0; margin-top: 4px; }
+  .socials a { width: 37px; height: 38px; }
+  .socials svg { width: 22px; height: 22px; }
+  .enquiries { font-size: .71rem; }
+}
+@media(max-width:340px) {
+  .launch { padding-left: 12px; padding-right: 12px; }
+  .round-logo { width: 76px; }
+  .contact-line { font-size: .81rem; }
+  .button { min-width: 120px; }
+}
+@media(prefers-reduced-motion:reduce) { * { transition: none !important; } }
