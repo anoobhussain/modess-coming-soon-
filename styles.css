@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
   --gold: #f5cc83;
+  --brand-gold: #e9b75c;
   --warm-white: #ffefd3;
   --deep: #071811;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -23,14 +24,16 @@ a { color: inherit; text-decoration: none; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg,rgba(0,16,10,.65) 0%,rgba(0,16,10,.28) 22%,transparent 39%,transparent 46%,rgba(0,13,8,.62) 69%,rgba(0,15,10,.94) 100%);
 }
-.brand { text-align: center; color: var(--gold); text-shadow: 0 2px 15px #0009; }
+.brand { text-align: center; color: var(--brand-gold); text-shadow: 0 2px 15px #0009; }
 .emblem {
   width: clamp(74px,7vw,110px); aspect-ratio: 240/155;
-  margin: 0 auto 3px; position: relative; overflow: hidden; mix-blend-mode: screen;
+  margin: 0 auto 3px; position: relative; overflow: hidden;
+  background: var(--brand-gold); isolation: isolate; mix-blend-mode: screen;
 }
 .emblem img {
   position: absolute; width: 200%; max-width: none; top: -57%; left: -50%;
-  filter: grayscale(1) contrast(3) brightness(1.1) sepia(1) saturate(2);
+  /* Black areas blend away; the original hanger mark uses the same gold as the wordmark. */
+  filter: grayscale(1) contrast(3) brightness(1.12); mix-blend-mode: multiply;
 }
 .wordmark {
   font: 400 clamp(2.65rem,5.1vw,5rem)/.95 Georgia,"Times New Roman",serif;
