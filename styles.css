@@ -1,10 +1,10 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: #f7f2ea; color: #211c15; }
+body { margin: 0; background: #073a35; color: #f5e6bd; }
 .brand { display: flex; justify-content: center; align-items: center; padding: 10px; }
 .brand img { display: block; width: 180px; height: auto; }
 .coming-soon, .hero, .hero-photos { width: 100%; margin: 0; padding: 0; }
 .hero-photos img { display: block; width: 100%; height: auto; }
-/* The desktop banner and logo retain their original sizing. */
+/* Use the same deep emerald background as the original logo. */
 .hero-photos picture { display: block; width: 100%; }
 @media (max-width: 767px) {
   body {
@@ -12,11 +12,11 @@ body { margin: 0; background: #f7f2ea; color: #211c15; }
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    background: #161713;
+    background: #073a35;
   }
-  .brand { background: #f7f2ea; padding: 10px; }
+  .brand { background: #073a35; padding: 10px; }
   .brand img { width: 140px; }
   .coming-soon { flex: 1; }
-  .hero-photos img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; }
+  .hero-photos img { width: 100%; height: auto; }
 }
 
