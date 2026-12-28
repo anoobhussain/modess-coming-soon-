@@ -29,8 +29,8 @@ body {
 }
 .brand img {
   display: block;
-  width: 104px;
-  height: 104px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
 }
 .coming-soon {
@@ -61,7 +61,7 @@ h1 {
 h1 em { display: block; font-weight: 400; color: var(--clay); }
 .hero-photos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(6px, 1vw, 16px);
   padding: clamp(6px, 1vw, 14px);
   border: 1px solid var(--line);
@@ -73,14 +73,14 @@ h1 em { display: block; font-weight: 400; color: var(--clay); }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1365 / 2048;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
 }
 @media (min-width: 768px) and (min-height: 650px) {
-  .hero-photos { max-width: calc((100svh - 200px)*1.333 + 46px); justify-self: center; }
+  .hero-photos { max-width: max(280px, calc(100svh - 250px)); justify-self: center; }
 }
 @media (max-width: 767px) {
-  .brand img { width: 88px; height: 88px; }
+  .brand img { width: 140px; height: 140px; }
   .coming-soon { display: block; padding: 22px 14px 26px; }
   .hero { grid-template-columns: 1fr; gap: 22px; }
   .hero-copy { padding: 8px 0; }
