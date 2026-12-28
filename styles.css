@@ -4,4 +4,19 @@ body { margin: 0; background: #f7f2ea; color: #211c15; }
 .brand img { display: block; width: 180px; height: auto; }
 .coming-soon, .hero, .hero-photos { width: 100%; margin: 0; padding: 0; }
 .hero-photos img { display: block; width: 100%; height: auto; }
-@media (max-width: 600px) { .brand img { width: 140px; } }
+/* The desktop banner and logo retain their original sizing. */
+.hero-photos picture { display: block; width: 100%; }
+@media (max-width: 767px) {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #161713;
+  }
+  .brand { background: #f7f2ea; padding: 10px; }
+  .brand img { width: 140px; }
+  .coming-soon { flex: 1; }
+  .hero-photos img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; }
+}
+
