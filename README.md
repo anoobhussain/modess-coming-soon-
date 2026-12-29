@@ -7,3 +7,9 @@ The existing GitHub Pages source should remain main / (root), with the custom do
 Wait for the deployment, then refresh your website.
 
 The Notify Me button opens a prefilled WhatsApp message for visitors to request notice of the launch. It does not automatically subscribe them to a mailing list. Explore Soon opens the Modess Instagram profile.
+
+## Installing the Modess web app
+HTTPS is required. After deployment, visit the website. Android Chrome: Install App or browser menu → Install app / Add to Home screen. iPhone Safari: Share → Add to Home Screen; enable Open as Web App when available. Desktop Chrome/Edge: browser install option, if offered. The install button uses the browser's own prompt where supported, and otherwise shows instructions. The app works offline after its first successful cache setup; phone calls, WhatsApp, social sites, and other external services need their own connectivity. No payments, product checkout, or push notification subscription is implemented yet. This is a PWA, not a Play Store or App Store release.
+
+## Updating
+Upload all repository files to the GitHub root, retaining the folders. Keep CNAME pointing to modess.in, and Enforce HTTPS enabled. For later significant app-shell releases, update the cache version and precache URLs in sw.js. Network-first loading is used to avoid showing stale website versions.

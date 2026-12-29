@@ -90,3 +90,13 @@ a:focus-visible { outline: 2px solid #fff1d8; outline-offset: 4px; }
   .button { min-width: 120px; }
 }
 @media(prefers-reduced-motion:reduce) { * { transition: none !important; } }
+
+/* PWA install control – same gold and emerald styling as the existing actions. */
+.install-button { font-family: inherit; cursor: pointer; }
+.install-button[hidden], .install-help[hidden] { display: none !important; }
+.announcement .install-help {
+  max-width: 530px; margin: 10px auto 0; padding: 9px 13px;
+  border: 1px solid #e9b75c66; background: #071811dc;
+  border-radius: 3px; color: #ffefd3; font-size: .86rem; line-height: 1.5;
+}
+@media (display-mode: standalone) { .install-button, .install-help { display: none !important; } }

@@ -62,7 +62,12 @@
   </script>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Modess">
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <script src="./install.js" defer></script>
 </head>
 <body>
   <main class="launch">
@@ -85,7 +90,9 @@
       <div class="actions">
         <a class="button primary" href="https://wa.me/919747851041?text=Hi%20Modess%2C%20please%20notify%20me%20when%20you%20launch." target="_blank" rel="noopener noreferrer" title="Request launch notification on WhatsApp">Notify Me</a>
         <a class="button secondary" href="https://www.instagram.com/modessbyjasurah/" target="_blank" rel="noopener noreferrer" title="Explore Modess on Instagram">Explore Soon</a>
+        <button type="button" class="button secondary install-button" id="install-app" aria-expanded="false" aria-controls="install-help" hidden>Install App</button>
       </div>
+      <p class="install-help" id="install-help" role="status" aria-live="polite" hidden></p>
     </section>
     <footer class="contact">
       <div class="contact-content">
