@@ -1,12 +1,12 @@
 /* Modess app: network first so new website deployments are not stuck on an old banner. */
 const CACHE_PREFIX = 'modess-pwa-';
-const CACHE = CACHE_PREFIX + 'v2';
+const CACHE = CACHE_PREFIX + 'v3';
 const ROOT = new URL('./', self.registration.scope);
 const home = new URL('./index.html', ROOT).href;
 const assets = [
   './', './index.html', './styles.css?v=10', './install.js', './manifest.json',
   './logo.png', './favicon.png', './favicon.ico',
-  './img/banner/new-year-2027.webp',
+  './new-year-2027.webp',
   './icon-192.png', './icon-512.png', './icon-180.png',
   './maskable-512.png'
 ].map(path => new URL(path, ROOT).href);
