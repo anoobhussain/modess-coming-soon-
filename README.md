@@ -1,12 +1,13 @@
-# Modess by Jasurah — Coming Soon
+# Modess by Jasurah — Happy New Year 2027
 Static GitHub Pages website. No build process or backend is required.
 
 ## Upload to GitHub
-Extract this ZIP and upload index.html, styles.css, logo.png, favicon.png, favicon.ico, CNAME, .nojekyll, README.md, and the img folder to the root of the existing modess-coming-soon- repository. Do not upload the ZIP itself or place the website inside img/banner.
+Extract this ZIP and upload all contents of the enclosed website folder to the root of the existing GitHub Pages repository, retaining subfolders. Do not upload the ZIP itself or place the website inside img/banner.
 The existing GitHub Pages source should remain main / (root), with the custom domain modess.in.
 Wait for the deployment, then refresh your website.
 
-The Notify Me button opens a prefilled WhatsApp message for visitors to request notice of the launch. It does not automatically subscribe them to a mailing list. Explore Soon opens the Modess Instagram profile.
+The New Year poster is shown in full, without cropping. WhatsApp and Explore Instagram open the existing contact and social destinations.
+
 
 ## Installing the Modess web app
 HTTPS is required. After deployment, visit the website. Android Chrome: Install App or browser menu → Install app / Add to Home screen. iPhone Safari: Share → Add to Home Screen; enable Open as Web App when available. Desktop Chrome/Edge: browser install option, if offered. The install button uses the browser's own prompt where supported, and otherwise shows instructions. The app works offline after its first successful cache setup; phone calls, WhatsApp, social sites, and other external services need their own connectivity. No payments, product checkout, or push notification subscription is implemented yet. This is a PWA, not a Play Store or App Store release.

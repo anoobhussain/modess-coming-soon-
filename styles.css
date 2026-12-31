@@ -11,47 +11,26 @@ html { min-height: 100%; background: var(--deep); }
 body { margin: 0; color: var(--warm-white); }
 a { color: inherit; text-decoration: none; }
 .launch {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; grid-template-rows: auto minmax(180px,1fr) auto auto;
-  min-height: 100vh; min-height: max(100svh,720px);
-  padding: clamp(16px,2.2vw,35px) clamp(22px,4.5vw,76px) clamp(16px,2vw,30px);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 100vh; min-height: 100svh;
+  padding: clamp(14px,2.3vw,32px);
+  background: radial-gradient(ellipse at 50% 20%, #123d2f, #071811 75%);
 }
-.artwork, .artwork img {
-  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: -2; object-fit: cover; object-position: center; pointer-events: none;
+.announcement { text-align: center; width: 100%; }
+.new-year-poster {
+  display: block; width: min(100%, 760px); height: auto;
+  margin: 0 auto; border: 1px solid #e9b75c66;
+  box-shadow: 0 10px 40px #0005;
 }
-.launch::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg,rgba(0,16,10,.65) 0%,rgba(0,16,10,.28) 22%,transparent 39%,transparent 46%,rgba(0,13,8,.62) 69%,rgba(0,15,10,.94) 100%);
+@media (min-width: 768px) and (min-height: 560px) {
+  .new-year-poster { width: min(100%, 760px, calc(100svh - 205px)); }
 }
-.brand { text-align: center; color: var(--brand-gold); text-shadow: 0 2px 15px #0009; }
-.emblem {
-  width: clamp(74px,7vw,110px); aspect-ratio: 240/155;
-  margin: 0 auto 3px; position: relative; overflow: hidden;
-  background: var(--brand-gold); isolation: isolate; mix-blend-mode: screen;
-}
-.emblem img {
-  position: absolute; width: 200%; max-width: none; top: -57%; left: -50%;
-  /* Black areas blend away; the original hanger mark uses the same gold as the wordmark. */
-  filter: grayscale(1) contrast(3) brightness(1.12); mix-blend-mode: multiply;
-}
-.wordmark {
-  font: 400 clamp(2.65rem,5.1vw,5rem)/.95 Georgia,"Times New Roman",serif;
-  letter-spacing: .17em; padding-left: .17em;
-}
-.signature { font: 400 clamp(.72rem,1.35vw,1.1rem)/1.6 Georgia,serif; letter-spacing: .32em; margin-top: 6px; }
-.tagline { margin: 7px 0 0; font: italic clamp(1rem,1.7vw,1.35rem)/1.35 Georgia,serif; }
-.announcement { text-align: center; align-self: end; max-width: 920px; width: 100%; margin: 0 auto; text-shadow: 0 2px 10px #000c; }
-.announcement h1 { font: 400 clamp(2.7rem,5.4vw,6rem)/1 Georgia,serif; text-transform: uppercase; color: var(--gold); letter-spacing: .05em; margin: 0 0 10px; }
-.announcement h2 { font: 400 clamp(1.1rem,2.1vw,1.8rem)/1.25 Georgia,serif; color: var(--gold); margin: 0 0 7px; }
-.announcement p { font-size: clamp(.81rem,1.2vw,1.02rem); line-height: 1.4; margin: 0; }
-.announcement .launch-message { margin-top: 5px; }
-.actions { margin: 16px auto 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+.actions { margin: 14px auto 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
 .button { min-width: 142px; min-height: 44px; padding: 11px 19px; font-size: .9rem; font-weight: 600; border-radius: 3px; border: 1px solid var(--gold); text-shadow: none; transition: background .2s,color .2s; }
 .primary { color: #0b2117; background: var(--gold); }
 .secondary { background: rgba(0,18,11,.52); color: var(--gold); }
 .button:hover { background: #fff0d2; color: #0b2117; }
-.contact { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-top: 19px; }
+.contact { width: min(100%, 760px); display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-top: 19px; }
 .contact-content { min-width: 0; }
 .contact-line { display: flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%; margin: 4px 0; font-size: clamp(.95rem,1.25vw,1.15rem); font-weight: 500; line-height: 1.45; text-shadow: 0 1px 8px #000; }
 .contact-line svg, .socials svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -60,22 +39,14 @@ a { color: inherit; text-decoration: none; }
 .socials svg { width: 24px; height: 24px; }
 .socials a:hover { background: #f5cc8325; }
 .enquiries { font-size: clamp(.68rem,.9vw,.82rem); line-height: 1.4; margin: 2px 0 0; color: #e8d6b6; }
-.round-logo { display: block; width: clamp(106px,11vw,173px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 5px 12px #0008); }
+.round-logo { display: block; width: clamp(82px,8vw,110px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 5px 12px #0008); }
 a:focus-visible { outline: 2px solid #fff1d8; outline-offset: 4px; }
 @media(max-width:767px) {
-  .launch { min-height: max(100svh,780px); padding: 20px 18px 19px; grid-template-rows: auto minmax(210px,1fr) auto auto; }
-  .artwork img { object-position: center 44%; }
-  .launch::before { background: linear-gradient(180deg,rgba(0,14,8,.5) 0%,rgba(0,14,8,.26) 18%,transparent 30%,transparent 43%,rgba(0,14,8,.62) 64%,rgba(0,14,8,.94) 100%); }
-  .wordmark { font-size: clamp(2.65rem,10.2vw,4.4rem); }
-  .signature { font-size: .78rem; letter-spacing: .28em; }
-  .tagline { font-size: 1.05rem; }
-  .announcement h1 { font-size: clamp(2.35rem,9vw,4rem); letter-spacing: .025em; margin-bottom: 7px; }
-  .announcement h2 { font-size: clamp(1.06rem,4.5vw,1.5rem); margin-bottom: 5px; }
-  .announcement p { font-size: .84rem; }
+  .launch { padding: 16px 12px; }
   .actions { margin-top: 12px; gap: 8px; }
   .button { min-width: 132px; padding: 10px 13px; }
   .contact { gap: 8px; margin-top: 18px; }
-  .round-logo { width: clamp(86px,24vw,132px); align-self: center; }
+  .round-logo { width: clamp(76px,20vw,100px); align-self: center; }
   .contact-line { margin: 3px 0; gap: 6px; font-size: .89rem; white-space: nowrap; }
   .contact-line svg { width: 17px; height: 17px; }
   .socials { gap: 0; margin-top: 4px; }
