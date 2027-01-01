@@ -100,3 +100,27 @@ a:focus-visible { outline: 2px solid #fff1d8; outline-offset: 4px; }
   border-radius: 3px; color: #ffefd3; font-size: .86rem; line-height: 1.5;
 }
 @media (display-mode: standalone) { .install-button, .install-help { display: none !important; } }
+
+
+/* Full-screen background carousel, with copy and contacts fixed above it. */
+.slideshow { position: absolute; inset: 0; z-index: -2; isolation: isolate; overflow: hidden; }
+.slideshow .artwork { z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+.slideshow .artwork img { z-index: 0; }
+.slideshow .artwork.is-active { z-index: 1; opacity: 1; }
+.art-space { display: flex; justify-content: center; align-items: flex-end; padding-bottom: 14px; }
+.slide-controls { display: flex; align-items: center; gap: 4px; border-radius: 30px; padding: 2px 6px; background: #05180fc9; }
+.slide-controls[hidden] { display: none; }
+.slide-controls button { border: 0; background: transparent; color: var(--gold); width: 32px; height: 34px; padding: 0; border-radius: 50%; cursor: pointer; }
+.slide-dot::after { content: ""; display: block; margin: auto; width: 8px; height: 8px; border: 1px solid var(--gold); border-radius: 50%; }
+.slide-dot[aria-pressed="true"]::after { background: var(--gold); }
+.slide-controls button:focus-visible { outline: 2px solid var(--warm-white); outline-offset: 2px; }
+.slide-toggle { font-size: 11px; }
+@media (max-width: 767px) {
+  .slideshow .artwork:not(:first-child) img { object-position: 50% center; }
+}
+@media (prefers-reduced-motion: reduce) { .slideshow .artwork { transition: none; } }
+
+.celebration { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; z-index: -1; }
+.effects-toggle { font-size: 16px; }
+.effects-toggle[aria-pressed="false"] { opacity: .45; }
+.effects-toggle[hidden] { display: none; }

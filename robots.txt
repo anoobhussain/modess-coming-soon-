@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://modess.in/sitemap.xml
+Sitemap: https://www.modess.in/sitemap.xml

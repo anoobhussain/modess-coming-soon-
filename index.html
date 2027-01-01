@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#08231b">
   <meta name="description" content="Modess by Jasurah brings elegant, comfortable Western and modest fashion to the modern woman. Discover our curated style edit. Coming soon.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://modess.in/">
+  <link rel="canonical" href="https://www.modess.in/">
   <meta property="og:site_name" content="Modess by Jasurah">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://modess.in/">
+  <meta property="og:url" content="https://www.modess.in/">
   <meta property="og:title" content="Modess by Jasurah | Women&#x27;s Western &amp; Modest Fashion">
   <meta property="og:description" content="Modess by Jasurah brings elegant, comfortable Western and modest fashion to the modern woman. Discover our curated style edit. Coming soon.">
-  <meta property="og:image" content="https://modess.in/img/banner/cat-evening.webp">
+  <meta property="og:image" content="https://www.modess.in/img/banner/cat-evening.webp">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <meta property="og:image:alt" content="Modess by Jasurah fashion collection in emerald, navy and champagne tones">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Modess by Jasurah | Women&#x27;s Western &amp; Modest Fashion">
   <meta name="twitter:description" content="Modess by Jasurah brings elegant, comfortable Western and modest fashion to the modern woman. Discover our curated style edit. Coming soon.">
-  <meta name="twitter:image" content="https://modess.in/img/banner/cat-evening.webp">
+  <meta name="twitter:image" content="https://www.modess.in/img/banner/cat-evening.webp">
   <title>Modess by Jasurah | Women&#x27;s Western &amp; Modest Fashion</title>
   <script type="application/ld+json">
 {
@@ -27,25 +27,25 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://modess.in/#website",
-      "url": "https://modess.in/",
+      "@id": "https://www.modess.in/#website",
+      "url": "https://www.modess.in/",
       "name": "Modess by Jasurah",
       "alternateName": "Modess",
       "publisher": {
-        "@id": "https://modess.in/#organization"
+        "@id": "https://www.modess.in/#organization"
       },
       "inLanguage": "en"
     },
     {
       "@type": "Organization",
-      "@id": "https://modess.in/#organization",
-      "url": "https://modess.in/",
+      "@id": "https://www.modess.in/#organization",
+      "url": "https://www.modess.in/",
       "name": "Modess by Jasurah",
       "alternateName": "Modess",
       "description": "Modess by Jasurah brings elegant, comfortable Western and modest fashion to the modern woman. Discover our curated style edit. Coming soon.",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://modess.in/logo.png",
+        "url": "https://www.modess.in/logo.png",
         "width": 480,
         "height": 480
       },
@@ -66,22 +66,41 @@
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Modess">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=11">
   <script src="./install.js" defer></script>
+  <script src="./slideshow.js" defer></script>
+  <script src="./effects.js" defer></script>
 </head>
 <body>
   <main class="launch">
-    <picture class="artwork" aria-hidden="true">
-      <source media="(max-width: 767px)" srcset="./img/banner/mobile-banner.webp?v=7">
-      <img src="./img/banner/cat-evening.webp?v=7" alt="" fetchpriority="high">
-    </picture>
+    <div class="slideshow" aria-hidden="true">
+      <picture class="artwork is-active">
+        <source media="(max-width: 767px)" srcset="./img/banner/mobile-banner.webp?v=7">
+        <img src="./img/banner/cat-evening.webp?v=7" alt="" fetchpriority="high">
+      </picture>
+      <picture class="artwork">
+        <img src="./modess-slide-2.webp" alt="" decoding="async">
+      </picture>
+      <picture class="artwork">
+        <img src="./modess-slide-3.webp" alt="" decoding="async">
+      </picture>
+    </div>
+    <canvas class="celebration" aria-hidden="true"></canvas>
     <header class="brand" aria-label="Modess by Jasurah">
       <div class="emblem" aria-hidden="true"><img src="./logo.png" alt=""></div>
       <div class="wordmark">MODESS</div>
       <div class="signature">BY JASURAH</div>
       <p class="tagline">Where Western Meets Modesty</p>
     </header>
-    <div class="art-space" aria-hidden="true"></div>
+    <div class="art-space">
+      <div class="slide-controls" role="group" aria-label="Fashion slideshow and decorative effects" hidden>
+        <button class="slide-dot" type="button" aria-label="Show original banner" aria-pressed="true"></button>
+        <button class="slide-dot" type="button" aria-label="Show boutique collection" aria-pressed="false"></button>
+        <button class="slide-dot" type="button" aria-label="Show evening collection" aria-pressed="false"></button>
+        <button class="slide-toggle" type="button" aria-label="Pause slideshow">❚❚</button>
+        <button class="effects-toggle" type="button" aria-label="Celebration effects" aria-pressed="true" hidden>✦</button>
+      </div>
+    </div>
     <section class="announcement" aria-labelledby="launch-heading">
       <h1 id="launch-heading">Coming Soon</h1>
       <h2>Curated Western &amp; Modest Edit</h2>
