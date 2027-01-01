@@ -2,7 +2,7 @@
 Static GitHub Pages website. No build process or backend is required.
 
 ## Upload to GitHub
-Extract this ZIP and upload index.html, styles.css, logo.png, favicon.png, favicon.ico, CNAME, .nojekyll, README.md, and the img folder to the root of the existing modess-coming-soon- repository. Do not upload the ZIP itself or place the website inside img/banner.
+Extract this ZIP and upload all extracted files and folders (including .nojekyll, CNAME, icons and img) to the root of the existing modess-coming-soon- repository. Do not upload the ZIP itself or place the website inside img/banner.
 The existing GitHub Pages source should remain main / (root), with the custom domain www.modess.in.
 Wait for the deployment, then refresh your website.
 
@@ -19,3 +19,12 @@ Three fashion banners rotate every 5 seconds. Dots select a slide and the pause/
 
 ## Celebration effects
 Gentle snowfall, gold twinkles and subtle occasional fireworks run behind the text. Use the star button to toggle them; reduced-motion preferences turn the animation off by default.
+
+## Google Search Console — SEO setup
+1. Deploy all extracted files to the existing GitHub Pages repository root. Keep any existing Google verification HTML file or DNS verification record.
+2. Open https://search.google.com/search-console/ and select or add your existing domain property (modess.in) or URL prefix (https://www.modess.in/). If verification is needed, use the record or file Google supplies; no verification token is bundled.
+3. Under Sitemaps, submit https://www.modess.in/sitemap.xml (or sitemap.xml if Google pre-fills the URL).
+4. Use URL Inspection for https://www.modess.in/ and select Request indexing once the site is updated.
+5. Monitor indexing and performance. An indexed site is not guaranteed to rank first; add genuine collection and product pages, descriptions and original photos when the store launches.
+
+This version improves SEO titles, visible headings, descriptions, social previews, brand structured data and the image sitemap. The page remains a coming-soon site, with no fabricated prices, availability or reviews.
